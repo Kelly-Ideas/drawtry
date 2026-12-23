@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kelly-ideas.github.io/drawtry/sitemap.xml

@@ -1,0 +1,67 @@
+/* AUTO-GENERATED from docs/design-system/tokens.json via scripts/generate_tokens.py — DO NOT HAND-EDIT */
+:root {
+  /* Semantic Colors (Light — Sunlit Studio) */
+  --dt-color-bg-canvas: #EEF4FF;
+  --dt-color-bg-studio-surround: #DFE4EE;
+  --dt-color-bg-artboard: #FFFFFF;
+  --dt-color-surface-card: #FFFFFF;
+  --dt-color-surface-inset: #E6EEFC;
+  --dt-color-border-subtle: #CBD7EE;
+  --dt-color-border-strong: #94A8CE;
+  --dt-color-text-primary: #172033;
+  --dt-color-text-secondary: #52607D;
+  --dt-color-text-disabled: #95A2BC;
+  --dt-color-accent-primary: #2D6BFF;
+  --dt-color-accent-on-primary: #FFFFFF;
+  --dt-color-accent-primary-container: #DCE8FF;
+  --dt-color-accent-progress: #0D9652;
+  --dt-color-accent-star: #C96A00;
+  --dt-color-accent-warning: #EA580C;
+  --dt-color-accent-danger: #DC2626;
+
+  /* Spacing (4px base grid) */
+  --dt-space-2: 2px;
+  --dt-space-4: 4px;
+  --dt-space-8: 8px;
+  --dt-space-12: 12px;
+  --dt-space-16: 16px;
+  --dt-space-20: 20px;
+  --dt-space-24: 24px;
+  --dt-space-32: 32px;
+  --dt-space-48: 48px;
+
+  /* Radii */
+  --dt-radius-sm: 8px;
+  --dt-radius-md: 12px;
+  --dt-radius-lg: 16px;
+  --dt-radius-xl: 20px;
+  --dt-radius-2xl: 24px;
+  --dt-radius-full: 999px;
+
+  /* Typography */
+  --dt-font-display: "Rubik", "Onest", system-ui, -apple-system, sans-serif;
+  --dt-font-body: "Onest", "Rubik", system-ui, -apple-system, sans-serif;
+  --dt-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --dt-font-mono-tracking: -0.2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dt-color-bg-canvas: #121622;
+    --dt-color-bg-studio-surround: #0B0E17;
+    --dt-color-surface-card: #1B2133;
+    --dt-color-surface-inset: #252D44;
+    --dt-color-border-subtle: #333E5C;
+    --dt-color-border-strong: #52628A;
+    --dt-color-text-primary: #F4F7FF;
+    --dt-color-text-secondary: #9AA8C7;
+    --dt-color-text-disabled: #5E6B8A;
+    --dt-color-accent-primary: #6EA1FF;
+    --dt-color-accent-on-primary: #0B1733;
+    --dt-color-accent-primary-container: #1C3566;
+    --dt-color-accent-progress: #34D399;
+    --dt-color-accent-star: #FBBF24;
+    --dt-color-accent-warning: #FB923C;
+    --dt-color-accent-danger: #F87171;
+  }
+}
