@@ -1,103 +1,602 @@
-* { box-sizing: border-box; }
+/* DrawTry landing: brand direction "Layer by Layer" (DESIGN.md §7).
+   Colours come only from tokens.css, which is generated from docs/design-system/tokens.json.
+   Do not write colour values in this file. */
+
+/* ---------- Fonts: served from this site, split by script (see landing/README.md) ---------- */
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("assets/fonts/rubik-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("assets/fonts/rubik-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("assets/fonts/rubik-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("assets/fonts/rubik-cyrillic-ext.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("assets/fonts/rubik-hebrew.woff2") format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("assets/fonts/rubik-arabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/onest-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/onest-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/onest-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/onest-cyrillic-ext.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("assets/fonts/jetbrains-mono-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("assets/fonts/jetbrains-mono-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("assets/fonts/jetbrains-mono-cyrillic-ext.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+/* ---------- Page values derived from the tokens ---------- */
+:root {
+  color-scheme: light dark;
+  --page-max: 1160px;
+  --page-gutter: clamp(var(--dt-space-16), 5vw, var(--dt-space-48));
+  --section-gap: clamp(64px, 10vw, 136px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* The three brand layers on top of a colour fill: shade, shine and the shifted ink outline. */
+  --lay-ink: var(--dt-color-text-primary);
+  --lay-sheet-ink: var(--dt-color-text-primary);
+  --lay-shade: color-mix(in srgb, var(--dt-color-accent-primary) 62%, var(--dt-color-text-primary));
+  --lay-shine: color-mix(in srgb, var(--dt-color-accent-primary) 58%, var(--dt-color-bg-artboard));
+
+  /* The lesson section is painted cobalt, the parents section is ink. */
+  --flood: var(--dt-color-accent-primary);
+  --on-flood: var(--dt-color-accent-on-primary);
+  --night: var(--dt-color-text-primary);
+  --on-night: var(--dt-color-bg-artboard);
+  --on-night-soft: color-mix(in srgb, var(--dt-color-bg-artboard) 78%, var(--dt-color-text-primary));
+
+  /* The chosen lesson step is a sheet of paper on the cobalt. */
+  --pick: var(--dt-color-bg-artboard);
+  --on-pick: var(--dt-color-text-primary);
+
+  /* Checkered stencil: how a lesson marks an area that is not painted yet. */
+  --tile-a: color-mix(in srgb, var(--dt-color-accent-primary) 56%, var(--dt-color-bg-artboard));
+  --tile-b: color-mix(in srgb, var(--dt-color-accent-primary) 84%, var(--dt-color-bg-artboard));
+  --stencil: repeating-conic-gradient(var(--dt-color-accent-primary-container) 0 25%, var(--dt-color-surface-card) 0 50%) 0 0 / 28px 28px;
+}
+
+/* Squircle corners (DESIGN.md, section 7): every rounded box except pills, circles and the focus ring.
+   Where the browser can draw them, the corner box grows by 1.6, so the curve runs as far along the
+   edge as a Figma corner with 60% smoothing. Everywhere else `corner-shape` is ignored and the
+   corner stays round at the size of the token. */
+:root { --sq: 1; }
+@supports (corner-shape: squircle) { :root { --sq: 1.6; } }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lay-shade: color-mix(in srgb, var(--dt-color-accent-primary) 46%, var(--dt-color-bg-canvas));
+    /* Paper sheets stay white in the dark theme, so their outline needs a colour that shows on both. */
+    --lay-sheet-ink: var(--dt-color-accent-primary);
+    --flood: var(--dt-color-accent-primary-container);
+    --on-flood: var(--dt-color-text-primary);
+    --night: var(--dt-color-bg-studio-surround);
+    --on-night: var(--dt-color-text-primary);
+    --on-night-soft: var(--dt-color-text-secondary);
+    --pick: var(--dt-color-accent-primary);
+    --on-pick: var(--dt-color-accent-on-primary);
+    --tile-b: var(--dt-color-accent-primary);
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--dt-space-24);
+}
+
 body {
   margin: 0;
   font-family: var(--dt-font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
   background: var(--dt-color-bg-canvas);
   color: var(--dt-color-text-primary);
-  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
-.container {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: var(--dt-space-24) var(--dt-space-16) var(--dt-space-48);
+
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+
+h1, h2, h3 { font-family: var(--dt-font-display); margin: 0; text-wrap: balance; }
+h2 {
+  font-weight: 800;
+  font-size: clamp(2rem, 1.3rem + 3.1vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
 }
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--dt-space-16);
-  margin-bottom: var(--dt-space-32);
+h3 { font-weight: 700; font-size: 1.3125rem; line-height: 1.25; }
+p { margin: 0; text-wrap: pretty; }
+p + p { margin-top: 0.85em; }
+.large { font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); line-height: 1.55; }
+
+/* Text links keep the ink colour and carry the brand colour in the underline:
+   cobalt text on the page background would fall below 4.5:1. */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--dt-color-accent-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
-.brand {
-  font-family: var(--dt-font-display);
-  font-weight: 700;
-  font-size: 22px;
-  text-decoration: none;
-  color: var(--dt-color-text-primary);
+a:hover { text-decoration-thickness: 3px; }
+
+:focus-visible {
+  outline: 3px solid var(--dt-color-accent-primary);
+  outline-offset: 3px;
+  border-radius: var(--dt-radius-sm);
 }
-.nav-links {
-  display: flex;
-  gap: var(--dt-space-16);
-  align-items: center;
-}
-.nav-links a {
-  color: var(--dt-color-text-secondary);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 14px;
-}
-.hero {
+
+.wrap { width: min(100% - 2 * var(--page-gutter), var(--page-max)); margin-inline: auto; }
+.icon { width: 24px; height: 24px; flex: none; fill: currentColor; }
+
+.skip-link {
+  position: absolute; left: var(--dt-space-16); top: var(--dt-space-8); z-index: 20;
+  padding: var(--dt-space-12) var(--dt-space-16);
   background: var(--dt-color-surface-card);
-  border: 1px solid var(--dt-color-border-subtle);
-  border-radius: var(--dt-radius-2xl);
-  padding: var(--dt-space-32);
-  margin-bottom: var(--dt-space-24);
+  border: 2px solid var(--lay-ink);
+  border-radius: calc(var(--dt-radius-md) * var(--sq)); corner-shape: squircle;
+  font-weight: 600;
+  translate: 0 -200%;
 }
+.skip-link:focus { translate: 0 0; }
+
+/* ---------- Header ---------- */
+.site-header { padding-block: var(--dt-space-12); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--dt-space-16); }
+
+/* The logo may give way a little on narrow phones, but never below a readable size. */
+.brand { display: inline-flex; align-items: center; flex: 0 1 auto; min-width: 7.5rem; min-height: var(--dt-space-48); text-decoration: none; }
+.brand img { width: 100%; max-width: 185px; height: auto; }
+
+.site-nav { display: flex; align-items: center; gap: var(--dt-space-4); }
+.nav-sections { display: none; align-items: center; gap: var(--dt-space-4); }
+.nav-sections a, .nav-plain a {
+  display: inline-flex; align-items: center;
+  min-height: var(--dt-space-48);
+  padding-inline: var(--dt-space-12);
+  border-radius: var(--dt-radius-full);
+  color: var(--dt-color-text-secondary);
+  font-size: 0.9375rem; font-weight: 500;
+  text-decoration: none;
+}
+.nav-sections a:hover, .nav-plain a:hover { color: var(--dt-color-text-primary); background: var(--dt-color-surface-inset); }
+/* On phones the logo and the footer already lead home, so the plain link waits for wider screens. */
+.nav-plain { display: none; align-items: center; }
+
+/* Language menu: a native <details>, so it works without JavaScript and holds any number of locales. */
+.lang { position: relative; z-index: 10; }
+.lang summary {
+  display: inline-flex; align-items: center; gap: var(--dt-space-8);
+  min-height: var(--dt-space-48);
+  padding-inline: var(--dt-space-12);
+  border: 1px solid var(--dt-color-border-subtle);
+  border-radius: var(--dt-radius-full);
+  background: var(--dt-color-surface-card);
+  font-size: 0.9375rem; font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary span { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lang summary:hover { border-color: var(--dt-color-border-strong); }
+.lang .chevron { width: 20px; height: 20px; color: var(--dt-color-text-secondary); transition: rotate 220ms var(--ease-out); }
+.lang[open] .chevron { rotate: 180deg; }
+.lang ul {
+  position: absolute; inset-inline-end: 0; top: calc(100% + var(--dt-space-8));
+  margin: 0; padding: var(--dt-space-8);
+  list-style: none;
+  min-width: 13rem; max-height: min(60vh, 26rem); overflow: auto;
+  background: var(--dt-color-surface-card);
+  border: 1px solid var(--dt-color-border-strong);
+  border-radius: calc(var(--dt-radius-lg) * var(--sq)); corner-shape: squircle;
+}
+.lang li a {
+  display: flex; align-items: center;
+  min-height: var(--dt-space-48);
+  padding-inline: var(--dt-space-12);
+  border-radius: calc(var(--dt-radius-md) * var(--sq)); corner-shape: squircle;
+  text-decoration: none;
+}
+.lang li a:hover { background: var(--dt-color-surface-inset); }
+.lang li a[aria-current="page"] { background: var(--dt-color-accent-primary-container); font-weight: 600; }
+
+/* ---------- Paper sheets ---------- */
+/* Artwork always sits on a white sheet, as in the app. A sheet can wear the brand's shifted ink outline. */
+.sheet { position: relative; background: var(--dt-color-bg-artboard); border-radius: calc(var(--dt-radius-2xl) * var(--sq)); corner-shape: squircle; }
+.sheet-outlined::after {
+  content: "";
+  position: absolute; inset: 0;
+  border: 2.5px solid var(--lay-sheet-ink);
+  border-radius: inherit; corner-shape: squircle;
+  translate: 10px 10px;
+  pointer-events: none;
+}
+
+/* ---------- Hero ---------- */
+/* The hero sheet hangs over the edge of the cobalt section below it: one layer of paper on another. */
+.hero { --overhang: clamp(40px, 7vw, 96px); position: relative; z-index: 1; padding-block-start: clamp(var(--dt-space-12), 1.6vw, var(--dt-space-20)); }
+.hero .wrap { display: grid; gap: clamp(var(--dt-space-32), 5vw, 72px); }
+.hero-art { margin: 0 10px calc(-1 * var(--overhang)) 0; padding: clamp(var(--dt-space-12), 2.4vw, 28px); }
+.scene { width: 100%; height: auto; }
+
+/* The headline builds itself the way a lesson does: flat shape, then shade, then shine, then the ink outline. */
+.build {
+  font-weight: 800;
+  font-size: clamp(3.25rem, 1.5rem + 8.2vw, 7.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--dt-color-accent-primary);
+}
+.build span { display: block; position: relative; width: fit-content; }
+.build .l2, .build .l3, .build .l4 { text-shadow: 0.045em 0.045em 0 var(--lay-shade); }
+.build .l3::before, .build .l4::before, .build .l4::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute; inset: 0;
+  text-shadow: none;
+  pointer-events: none;
+}
+.build .l3::before, .build .l4::before { color: var(--lay-shine); clip-path: polygon(0 27%, 100% 17%, 100% 31%, 0 41%); }
+.build .l4::after {
+  color: transparent;
+  -webkit-text-stroke: 0.026em var(--lay-ink);
+  translate: 0.085em 0.085em;
+}
+
+.hero-lead {
+  margin-top: clamp(var(--dt-space-20), 2.2vw, 28px);
+  max-width: 27em;
+  font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.4375rem);
+  line-height: 1.45;
+}
+
+/* The three answers a parent looks for first. */
+.promises { display: flex; flex-wrap: wrap; gap: 0 0.4em; margin: var(--dt-space-12) 0 0; padding: 0; list-style: none; font-family: var(--dt-font-display); font-weight: 700; font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.4375rem); line-height: 1.45; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dt-space-12) var(--dt-space-32); margin-top: var(--dt-space-24); }
+
+.btn {
+  position: relative;
+  display: inline-flex; align-items: center; gap: var(--dt-space-8);
+  min-height: 52px;
+  padding: var(--dt-space-8) var(--dt-space-24);
+  border-radius: var(--dt-radius-full);
+  background: var(--dt-color-accent-primary);
+  color: var(--dt-color-accent-on-primary);
+  font-family: var(--dt-font-display); font-weight: 600; font-size: 1.0625rem; line-height: 1.25;
+  text-decoration: none;
+}
+.btn::after {
+  content: "";
+  position: absolute; inset: 0;
+  border: 2px solid var(--lay-ink);
+  border-radius: inherit;
+  translate: 5px 5px;
+  transition: translate 260ms var(--ease-out);
+  pointer-events: none;
+}
+/* The outline lines up with the fill when the button is pointed at or focused. */
+.btn:hover::after, .btn:focus-visible::after { translate: 0 0; }
+.btn:focus-visible { border-radius: var(--dt-radius-full); }
+
+.text-link { display: inline-flex; align-items: center; min-height: var(--dt-space-48); font-weight: 600; }
+
+.status-note {
+  display: flex; align-items: flex-start; gap: var(--dt-space-8);
+  margin-top: var(--dt-space-16);
+  font-size: 0.9375rem;
+  color: var(--dt-color-text-secondary);
+}
+.status-note .icon { width: 20px; height: 20px; margin-top: 0.15em; color: var(--dt-color-accent-star); }
+
+/* ---------- Sections ---------- */
+.section { padding-block: var(--section-gap); }
+.band { background: var(--dt-color-surface-card); }
+.section-head { max-width: 46rem; margin-bottom: clamp(var(--dt-space-32), 5vw, 64px); }
+.section-head p { margin-top: var(--dt-space-16); max-width: 40rem; font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); line-height: 1.55; color: var(--dt-color-text-secondary); }
+
+/* ---------- The lesson you can try ---------- */
+.lesson { padding-block: calc(var(--section-gap) + var(--overhang, 72px) * 0.6) var(--section-gap); background: var(--flood); color: var(--on-flood); }
+.lesson .section-head p { color: inherit; }
+.lesson :focus-visible { outline-color: var(--on-flood); }
+
+.demo { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: var(--dt-space-24) clamp(var(--dt-space-24), 4vw, 56px); }
+.demo legend { padding: 0; margin-bottom: var(--dt-space-20); font-family: var(--dt-font-display); font-weight: 600; font-size: 1.1875rem; }
+.stage-col { min-width: 0; }
+
+/* Which layer is on the sheet. Step 1 is the state without :has() support. */
+.on-2, .on-3, .on-4 { display: none; }
+.demo:has(#step-2:checked, #step-3:checked, #step-4:checked) .on-1 { display: none; }
+.demo:has(#step-2:checked) .on-2, .demo:has(#step-3:checked) .on-3, .demo:has(#step-4:checked) .on-4 { display: revert; }
+
+/* The lesson screen of the app: tools at the side, hint and progress above, the sheet below. */
+.stage { container-type: inline-size; border-radius: calc(clamp(var(--dt-radius-xl), 3vw, 32px) * var(--sq)); corner-shape: squircle; background: var(--dt-color-bg-studio-surround); color: var(--dt-color-text-primary); }
+.stage-in { display: grid; grid-template: "rail bar" auto "rail canvas" auto / auto minmax(0, 1fr); gap: clamp(8px, 1.8cqw, 14px); padding: clamp(8px, 1.8cqw, 14px); }
+.rail {
+  grid-area: rail;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  width: clamp(40px, 10cqw, 68px);
+  padding-block: clamp(10px, 2.4cqw, 18px);
+  border-radius: calc(clamp(var(--dt-radius-md), 2.6cqw, var(--dt-radius-xl)) * var(--sq)); corner-shape: squircle;
+  background: var(--dt-color-surface-card);
+}
+.rail .icon { width: clamp(20px, 4cqw, 26px); height: clamp(20px, 4cqw, 26px); }
+.rail .tool-on { box-sizing: content-box; padding: clamp(5px, 1.3cqw, 9px); border-radius: calc(var(--dt-radius-md) * var(--sq)); corner-shape: squircle; background: var(--dt-color-accent-primary-container); }
+.paint { flex: none; display: grid; place-items: center; width: clamp(26px, 5.8cqw, 40px); aspect-ratio: 1; padding: 2px; border-radius: 50%; border: 2px solid var(--dt-color-border-strong); background: var(--dt-color-bg-artboard); }
+.paint svg { width: 100%; height: auto; }
+.bar { grid-area: bar; display: flex; align-items: center; gap: clamp(8px, 1.8cqw, 14px); min-height: clamp(40px, 8cqw, 56px); }
+.undo { box-sizing: content-box; padding: clamp(6px, 1.4cqw, 10px); border-radius: calc(var(--dt-radius-md) * var(--sq)); corner-shape: squircle; background: var(--dt-color-surface-card); }
+.undo.off { color: var(--dt-color-text-disabled); }
+.bar-mid { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.hint { font-weight: 600; font-size: clamp(0.9375rem, 2.6cqw, 1.125rem); line-height: 1.2; }
+.track { height: clamp(8px, 1.7cqw, 12px); overflow: hidden; border-radius: var(--dt-radius-full); background: var(--dt-color-surface-card); }
+.fill { height: 100%; border-radius: inherit; background: var(--dt-color-accent-progress); transform-origin: 0 50%; }
+.fill.on-1, .demo:has(#step-1:checked) .fill.on-1, .demo:has(#step-2:checked) .fill.on-2, .demo:has(#step-3:checked) .fill.on-3, .demo:has(#step-4:checked) .fill.on-4 { display: block; }
+.demo:has(#step-2:checked, #step-3:checked, #step-4:checked) .fill.on-1 { display: none; }
+.count {
+  padding: clamp(6px, 1.3cqw, 9px) clamp(10px, 2.2cqw, 16px);
+  border-radius: var(--dt-radius-full);
+  background: var(--dt-color-surface-card);
+  font-family: var(--dt-font-mono); font-weight: 700; font-size: clamp(0.875rem, 2.2cqw, 1rem); line-height: 1.25;
+  letter-spacing: var(--dt-font-mono-tracking);
+}
+.canvas { grid-area: canvas; overflow: hidden; border-radius: calc(clamp(var(--dt-radius-md), 2.6cqw, var(--dt-radius-xl)) * var(--sq)); corner-shape: squircle; background: var(--dt-color-bg-artboard); }
+.canvas > svg { width: 100%; height: auto; }
+@container (max-width: 460px) { .undo { display: none; } }
+
+/* The paint: a broad stroke uncovers the layer over its checkered stencil and stops part-way,
+   as if the child is still drawing. --enter is 1 unless the scroll animation below drives it. */
+.tile-a { fill: var(--tile-a); }
+.tile-b { fill: var(--tile-b); }
+.on-1 { --done: 60; }
+.on-2 { --done: 62; }
+.on-3 { --done: 58; }
+.on-4 { --done: 64; }
+.stroke { fill: none; stroke: var(--dt-color-bg-artboard); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 200; stroke-dashoffset: calc(100 - var(--painted) * var(--enter, 1)); }
+.w1 { stroke-width: 42; --painted: 60; }
+.w2 { stroke-width: 28; --painted: 62; }
+.w3 { stroke-width: 34; --painted: 58; }
+.w4 { stroke-width: 16; --painted: 64; }
+.ready { fill: none; stroke: var(--dt-color-bg-artboard); stroke-width: 14; stroke-linecap: round; }
+.ready-area { fill: var(--dt-color-bg-artboard); }
+.fill { transform: scaleX(calc(var(--done) / 100 * var(--enter, 1))); }
+.guide { fill: none; stroke: var(--tile-b); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 11; }
+.start { fill: var(--dt-color-accent-primary); stroke: var(--dt-color-bg-artboard); stroke-width: 3; }
+.tip { fill: var(--dt-color-bg-artboard); stroke: var(--dt-color-accent-primary); stroke-width: 6; offset-rotate: 0deg; }
+.t1 { offset-path: path("M44 56L346 74L52 98L352 122L48 146L350 170L54 194L346 218L62 242L334 266L80 290L312 310L108 332L284 350L146 370L240 390"); offset-distance: calc(60% * var(--enter, 1)); }
+.t2 { offset-path: path("M68 92L118 122L76 136L88 154L330 92L282 122L324 138L312 156L342 196L318 224L340 236L292 266L328 272L262 304L308 308L228 340L276 344L190 366L238 376L184 388"); offset-distance: calc(62% * var(--enter, 1)); }
+.t3 { offset-path: path("M80 106L104 128L84 144L174 138L178 172L318 106L296 128L316 144L330 248L244 282L314 284L220 316L288 324L204 340L262 352L188 330L112 322L172 296L88 288L152 270L74 252M130 340L240 366L160 370L206 396"); offset-distance: calc(58% * var(--enter, 1)); }
+.t4 { offset-path: path("M52.6 48.75L145 114.75C186.067 101.55 227.133 101.55 268.2 114.75L360.6 48.75L347.4 226.95C343 272.417 322.467 309.817 285.8 339.15L228.6 394.15C213.933 407.35 199.267 407.35 184.6 394.15L127.4 339.15C90.733 309.817 70.2 272.417 65.8 226.95Z"); offset-distance: calc(64% * var(--enter, 1)); }
+
+.stage-note { margin-top: var(--dt-space-16); font-size: 0.9375rem; line-height: 1.5; }
+
+/* The steps are radio buttons that look like a list of sheets. */
+.steps { min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; gap: var(--dt-space-4); align-content: start; }
+.step { position: relative; }
+.step input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.step label {
+  position: relative;
+  display: grid; grid-template-columns: clamp(3.5rem, 16vw, 4.75rem) 1fr 24px; gap: var(--dt-space-16); align-items: center;
+  padding: var(--dt-space-16);
+  border-radius: calc(var(--dt-radius-2xl) * var(--sq)); corner-shape: squircle;
+  cursor: pointer;
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
+}
+/* The ring at the end says "you can choose this". */
+.step label::before {
+  content: ""; order: 3;
+  width: 24px; height: 24px;
+  border: 2px solid currentColor; border-radius: 50%;
+  background: radial-gradient(circle, currentColor 0 5px, transparent 5.5px) no-repeat center / 0 0;
+}
+.step label::after {
+  content: "";
+  position: absolute; inset: 0;
+  border: 2.5px solid var(--lay-ink); border-radius: inherit; corner-shape: squircle;
+  opacity: 0;
+  transition: translate 320ms var(--ease-out), opacity 160ms linear;
+  pointer-events: none;
+}
+.thumb { width: 100%; height: auto; padding: 8%; border-radius: calc(var(--dt-radius-md) * var(--sq)); corner-shape: squircle; background: var(--dt-color-bg-artboard); }
+.step-copy { display: grid; gap: var(--dt-space-2); }
+.step-name { font-family: var(--dt-font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.25; }
+.step-text { font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+.step input:hover + label { background: color-mix(in srgb, var(--on-flood) 12%, var(--flood)); }
+.step input:checked + label { background: var(--pick); color: var(--on-pick); }
+.step input:checked + label::before { background-size: 100% 100%; }
+.step input:checked + label::after { opacity: 1; translate: 6px 6px; }
+.step input:checked + label .thumb { outline: 1px solid var(--dt-color-border-subtle); outline-offset: -1px; }
+.step input:focus-visible + label { outline: 3px solid var(--on-flood); outline-offset: 3px; }
+
+/* ---------- Lessons by age ---------- */
+.levels { display: grid; }
+.level { display: grid; gap: var(--dt-space-24) clamp(var(--dt-space-24), 4vw, 56px); padding-block: clamp(var(--dt-space-32), 4vw, var(--dt-space-48)); border-top: 1px solid var(--dt-color-border-subtle); }
+.level:last-child { padding-bottom: 0; }
+.level-head p { margin-top: var(--dt-space-12); max-width: 26em; color: var(--dt-color-text-secondary); }
+.level h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--dt-space-12); }
+.ages { font-weight: 800; font-size: clamp(3rem, 2.2rem + 2.6vw, 4.25rem); line-height: 0.95; letter-spacing: -0.03em; color: var(--dt-color-accent-primary); }
+.level-name { font-weight: 600; font-size: 1.1875rem; }
+.shelf { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--dt-space-20) var(--dt-space-12); }
+.shelf img { width: 100%; margin-bottom: var(--dt-space-8); padding: 6%; background: var(--dt-color-bg-artboard); border: 1px solid var(--dt-color-border-subtle); border-radius: calc(var(--dt-radius-xl) * var(--sq)); corner-shape: squircle; }
+.shelf span { display: block; }
+.pic-name { font-weight: 600; font-size: 1rem; line-height: 1.25; overflow-wrap: break-word; }
+.pic-facts { margin-top: var(--dt-space-2); font-size: 0.875rem; line-height: 1.35; color: var(--dt-color-text-secondary); }
+.todo { aspect-ratio: 1; align-self: start; border-radius: calc(var(--dt-radius-xl) * var(--sq)); corner-shape: squircle; background: var(--stencil); }
+
+/* ---------- Feedback ---------- */
+.feedback { display: grid; gap: clamp(var(--dt-space-48), 6vw, 80px) clamp(var(--dt-space-32), 6vw, 80px); align-items: center; }
+.feedback-art { margin-inline-end: 10px; padding: clamp(var(--dt-space-16), 3vw, var(--dt-space-32)); }
+.feedback-art img, .parents-art img { width: 100%; }
+.feedback-copy .large { margin-top: var(--dt-space-20); color: var(--dt-color-text-secondary); }
+.tip-card { margin: var(--dt-space-32) 0 0; padding: clamp(var(--dt-space-20), 3vw, var(--dt-space-32)); border-radius: calc(var(--dt-radius-2xl) * var(--sq)); corner-shape: squircle; background: var(--dt-color-accent-primary-container); }
+.tip-card figcaption { font-weight: 600; font-size: 0.9375rem; }
+.tip-card blockquote { margin: var(--dt-space-8) 0 0; font-family: var(--dt-font-display); font-weight: 600; font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem); line-height: 1.25; }
+
+/* Short rules set as a definition list, no icons and no boxes. */
+.rules { margin: 0; display: grid; gap: clamp(var(--dt-space-24), 4vw, 40px) clamp(var(--dt-space-32), 4vw, 56px); }
+.rules dt { font-family: var(--dt-font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.25; text-wrap: balance; }
+.rules dd { margin: var(--dt-space-8) 0 0; color: var(--dt-color-text-secondary); text-wrap: pretty; }
+
+/* ---------- For parents ---------- */
+.parents { padding-block: var(--section-gap); background: var(--night); color: var(--on-night); }
+.parents .rules dd, .parents .large { color: var(--on-night-soft); }
+.parents a, .lesson a { text-decoration-color: currentColor; }
+.parents :focus-visible { outline-color: var(--on-night); }
+.parents-top { display: grid; gap: var(--dt-space-48) clamp(var(--dt-space-32), 6vw, 80px); align-items: end; margin-bottom: clamp(var(--dt-space-48), 7vw, 88px); }
+.triple { font-size: clamp(2.375rem, 0.9rem + 5vw, 5rem); line-height: 1; }
+.triple span { display: block; }
+.parents .large { margin-top: var(--dt-space-24); max-width: 30em; }
+.parents .text-link { margin-top: var(--dt-space-12); }
+.parents-art { padding: clamp(var(--dt-space-12), 2.4vw, var(--dt-space-24)); }
+
+/* ---------- Release status ---------- */
+.progress { display: grid; gap: var(--dt-space-16); }
+.panel { border-radius: calc(var(--dt-radius-2xl) * var(--sq)); corner-shape: squircle; }
+.panel h3 { font-size: 1.5rem; }
+.panel ul { margin: var(--dt-space-16) 0 0; padding: 0; list-style: none; display: grid; gap: var(--dt-space-12); }
+.panel li { display: grid; grid-template-columns: 14px 1fr; gap: var(--dt-space-12); }
+.panel li::before { content: ""; width: 14px; height: 14px; margin-top: 0.4em; border: 2px solid currentColor; border-radius: 50%; }
+/* Painted means done. The checkered stencil means it still waits for paint, as in a lesson. */
+.painted { padding: clamp(var(--dt-space-24), 4vw, var(--dt-space-48)); background: var(--flood); color: var(--on-flood); }
+.painted li::before { background: currentColor; }
+.stencil { padding: clamp(var(--dt-space-12), 1.8vw, 20px); background: var(--stencil); }
+.panel-in { height: 100%; padding: clamp(var(--dt-space-16), 2.6vw, 28px); border-radius: calc(var(--dt-radius-lg) * var(--sq)); corner-shape: squircle; background: var(--dt-color-surface-card); }
+
+.invite { margin-top: clamp(var(--dt-space-48), 6vw, 72px); }
+.invite-lead { font-family: var(--dt-font-display); font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem); line-height: 1.2; text-wrap: balance; }
+.invite-note { margin: 0; color: var(--dt-color-text-secondary); overflow-wrap: anywhere; }
+
+/* ---------- Footer ---------- */
+.site-footer { padding-block: clamp(var(--dt-space-48), 7vw, 88px) var(--dt-space-32); border-top: 1px solid var(--dt-color-border-subtle); }
+.site-footer .wrap { display: grid; gap: clamp(var(--dt-space-32), 5vw, 56px); }
+.footer-wordmark { width: 100%; }
+.footer-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--dt-space-8) var(--dt-space-48); font-size: 0.9375rem; color: var(--dt-color-text-secondary); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 var(--dt-space-24); margin: 0; padding: 0; list-style: none; }
+.footer-links a { display: inline-flex; align-items: center; min-height: var(--dt-space-48); }
+
+/* ---------- Privacy policy pages ---------- */
+.doc { padding-block: clamp(var(--dt-space-24), 5vw, 64px) var(--section-gap); }
+.doc-body { max-width: 44rem; }
+.doc h1 { font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.9vw, 4.25rem); line-height: 1.02; letter-spacing: -0.025em; margin-top: var(--dt-space-20); overflow-wrap: break-word; }
+.doc h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: 0; line-height: 1.2; margin-top: var(--dt-space-48); margin-bottom: var(--dt-space-12); }
+.doc .lead { margin-top: var(--dt-space-24); max-width: 36em; font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); line-height: 1.5; color: var(--dt-color-text-secondary); }
+.doc .lead strong { color: var(--dt-color-text-primary); }
+.doc ul { margin: var(--dt-space-12) 0 0; padding-inline-start: 1.3em; }
+.doc li + li { margin-top: var(--dt-space-8); }
 .badge {
   display: inline-block;
   padding: var(--dt-space-4) var(--dt-space-12);
   border-radius: var(--dt-radius-full);
   background: var(--dt-color-accent-primary-container);
-  color: var(--dt-color-accent-primary);
-  font-family: var(--dt-font-mono);
+  font-family: var(--dt-font-mono); font-weight: 700; font-size: 0.75rem;
   letter-spacing: var(--dt-font-mono-tracking);
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: var(--dt-space-12);
 }
-h1, h2, h3 {
-  font-family: var(--dt-font-display);
-  margin-top: 0;
-  line-height: 1.25;
+/* The policy is a reference text: a quiet footer suits it better than a poster. */
+body:has(.doc) .footer-wordmark { width: min(100%, 17rem); }
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 560px) {
+  .nav-plain { display: flex; }
+  .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--dt-space-16); }
 }
-h1 { font-size: clamp(28px, 4vw, 42px); margin-bottom: var(--dt-space-12); }
-.lead { color: var(--dt-color-text-secondary); font-size: 18px; max-width: 680px; }
-.cta-row { display: flex; flex-wrap: wrap; gap: var(--dt-space-12); margin-top: var(--dt-space-24); }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 var(--dt-space-24);
-  border-radius: var(--dt-radius-full);
-  font-family: var(--dt-font-display);
-  font-weight: 600;
-  text-decoration: none;
+
+@media (min-width: 720px) {
+  .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parents-top { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(28px, 4.4vw, 56px); }
+  .hero-art { align-self: end; }
+  /* Sized by both sides of the window, so the button stays in the first view on a laptop. */
+  .build { font-size: clamp(3.25rem, min(9vw, 13svh), 7.25rem); }
+  .feedback { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .feedback .rules { grid-column: 1 / -1; }
 }
-.btn-primary { background: var(--dt-color-accent-primary); color: var(--dt-color-accent-on-primary); }
-.btn-secondary { background: var(--dt-color-surface-inset); color: var(--dt-color-text-primary); }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--dt-space-16);
-  margin-bottom: var(--dt-space-24);
+
+@media (min-width: 900px) {
+  .hero .wrap { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .hero-copy { padding-bottom: clamp(var(--dt-space-48), 5vw, 64px); }
+  .demo { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); align-items: start; }
+  .level { grid-template-columns: 15.5rem minmax(0, 1fr); }
+  .feedback { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  /* This sheet hangs over the edge too, from the ink section up into the light one. */
+  .parents-top { align-items: start; }
+  .parents-art { margin-top: calc(-1 * var(--section-gap) - 56px); }
+
+  /* Policy: headings in the margin, text beside them, so a parent can scan it. */
+  .doc-body { max-width: none; display: grid; grid-template-columns: 17rem minmax(0, 44rem); column-gap: clamp(var(--dt-space-32), 5vw, 72px); }
+  .doc-body > * { grid-column: 2; }
+  .doc-body > .badge { grid-column: 1 / -1; justify-self: start; }
+  .doc-body > h1, .doc-body > .lead { grid-column: 1 / -1; }
+  .doc-body > h2 { grid-column: 1; margin-bottom: 0; }
+  .doc-body > h2 + * { margin-top: calc(var(--dt-space-48) + 0.1em); }
 }
-.card {
-  background: var(--dt-color-surface-card);
-  border: 1px solid var(--dt-color-border-subtle);
-  border-radius: var(--dt-radius-xl);
-  padding: var(--dt-space-20);
+
+/* The section links wait until they fit on one line in every language. */
+@media (min-width: 1040px) {
+  .nav-sections { display: flex; }
 }
-.card p { color: var(--dt-color-text-secondary); margin-bottom: 0; font-size: 14px; }
-footer {
-  margin-top: var(--dt-space-32);
-  padding-top: var(--dt-space-16);
-  border-top: 1px solid var(--dt-color-border-subtle);
-  color: var(--dt-color-text-secondary);
-  font-size: 13px;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--dt-space-12);
+
+/* Tablets: the headline runs across the page in two lines, with the text and the sheet side by side below it. */
+@media (min-width: 720px) and (max-width: 899px) {
+  .hero .wrap { row-gap: 0; }
+  .hero-copy { display: contents; }
+  .hero .build { grid-column: 1 / -1; display: flex; flex-wrap: wrap; column-gap: 0.24em; font-size: min(12.4vw, 22svh); }
+  .hero-body { grid-column: 1; padding-block: var(--dt-space-8) var(--dt-space-48); }
+  .hero-art { grid-column: 2; margin-top: var(--dt-space-32); }
 }
-footer a { color: var(--dt-color-text-secondary); }
+
+/* On a phone the sheet stays in view while the steps below it are tried. */
+@media (max-width: 899px) and (min-height: 640px) {
+  .stage-col { display: contents; }
+  /* The cobalt ring keeps the steps from showing around its corners as they pass below. */
+  .stage { position: sticky; top: var(--dt-space-8); z-index: 1; box-shadow: 0 0 0 var(--dt-space-8) var(--flood); }
+  .stage-note { order: 3; margin-top: 0; }
+}
+
+/* ---------- Motion ---------- */
+/* Two moments, both show a lesson. On load the headline and the picture are built together: shape, shade,
+   shine, ink. In the lesson, choosing a step paints its layer. Nothing loops. */
+@property --shape { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --shade { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --shine { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --ink { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --slip { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --enter { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .build span { animation: word-in 520ms var(--ease-out) both; }
+  .build .l2 { animation-delay: 380ms; }
+  .build .l3 { animation-delay: 760ms; }
+  .build .l4 { animation-delay: 1140ms; }
+  .scene {
+    animation:
+      lay-shape 520ms var(--ease-out) both,
+      lay-shade 520ms 380ms var(--ease-out) both,
+      lay-shine 520ms 760ms var(--ease-out) both,
+      lay-ink 760ms 1140ms var(--ease-out) both;
+  }
+  @keyframes word-in { from { opacity: 0; translate: 0 0.14em; } }
+  @keyframes lay-shape { from { --shape: 0; } }
+  @keyframes lay-shade { from { --shade: 0; } }
+  @keyframes lay-shine { from { --shine: 0; } }
+  @keyframes lay-ink { from { --ink: 0; --slip: -6px; } }
+
+  .stroke { animation: paint 1400ms cubic-bezier(0.3, 0, 0.2, 1); }
+  .tip { animation: follow 1400ms cubic-bezier(0.3, 0, 0.2, 1); }
+  .fill { animation: fill-up 1400ms cubic-bezier(0.3, 0, 0.2, 1); }
+  @keyframes paint { from { stroke-dashoffset: 100; } }
+  @keyframes follow { from { offset-distance: 0%; } }
+  @keyframes fill-up { from { transform: scaleX(0); } }
+
+  /* The first layer paints itself while the sheet scrolls into view, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    .stage { animation: enter linear both; animation-timeline: view(); animation-range: entry 35% cover 50%; }
+    @keyframes enter { from { --enter: 0; } to { --enter: 1; } }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
