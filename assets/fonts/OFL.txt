@@ -1,7 +1,8 @@
 Fonts in this folder and their copyright notices:
 
-Round Sans      Copyright 2011 The Roboto Flex Project Authors (https://github.com/googlefonts/roboto-flex)
-                Round Sans is a modified version of Roboto Flex
+Robo Round      Copyright 2011 The Roboto Flex Project Authors (https://github.com/googlefonts/roboto-flex)
+                Copyright 2026 The Robo Round Project Authors (https://github.com/kpsolo/robo-round)
+                Robo Round is a modified version of Roboto Flex
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

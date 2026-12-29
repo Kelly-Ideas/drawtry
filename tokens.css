@@ -39,9 +39,9 @@
   --dt-radius-full: 999px;
 
   /* Typography */
-  --dt-font-display: "Round Sans", system-ui, -apple-system, sans-serif;
-  --dt-font-body: "Round Sans", system-ui, -apple-system, sans-serif;
-  --dt-font-mono: "Round Sans", system-ui, -apple-system, sans-serif;
+  --dt-font-display: "Robo Round", system-ui, -apple-system, sans-serif;
+  --dt-font-body: "Robo Round", system-ui, -apple-system, sans-serif;
+  --dt-font-mono: "Robo Round", system-ui, -apple-system, sans-serif;
   --dt-font-mono-tracking: -0.2px;
 }
 
